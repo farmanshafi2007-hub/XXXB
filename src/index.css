@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-dark: #0f172a;
+  --color-brand-blue: #2563eb;
+  --color-brand-purple: #a855f7;
+  --color-neon-cyan: #22d3ee;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body, html {
+    font-family: var(--font-sans);
+    background-color: #f1f5f9; 
+    color: #0f172a;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    position: fixed; 
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation-duration: var(--animate-duration, 500ms);
+    animation-fill-mode: both;
+  }
+  .fade-in {
+    animation-name: fadeIn;
+  }
+  .zoom-in {
+    animation-name: zoomIn;
+  }
+  .slide-in-from-bottom-4 {
+    animation-name: slideInBottom;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes slideInBottom {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .custom-scroll {
+    height: 100%;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 120px; 
+  }
+  .custom-scroll::-webkit-scrollbar { display: none; }
+
+  .fitness-card {
+    border: 2.5px solid #0f172a;
+    box-shadow: 4px 6px 0px #0f172a;
+    transition: all 0.2s ease;
+  }
+  .fitness-card:active {
+    transform: translate(2px, 3px);
+    box-shadow: 2px 3px 0px #0f172a;
+  }
+
+  /* Water animation & generic effects */
+  .indian-timer-glow {
+      background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+  }
+
+  .premium-mission-border {
+      border: 2.5px solid #e2e8f0 !important;
+      box-shadow: 4px 6px 0px #94a3b8 !important;
+  }
+
+  .toast-notification {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      z-index: 2000;
+      border: 2px solid #2563eb;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+  }
+}

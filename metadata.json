@@ -1,0 +1,6 @@
+{
+  "name": "Runo Fitness",
+  "description": "An elite performance tracking and AI coaching application with GPS sensor fusion.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
